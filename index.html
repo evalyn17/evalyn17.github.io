@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evalyn | Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #FAF8F0;
+            --baby-blue: #C4D9F2;
+            --dusty-blue: #7795BD;
+            --slate-blue: #486581;
+            --caramel: #B38B6D;
+            --brown: #593D2E;
+            --light-brown: #EAD9C8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--brown);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 35px 24px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--baby-blue);
+            padding-bottom: 18px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+        }
+
+        nav a {
+            font-size: 12px;
+            color: var(--brown);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--dusty-blue);
+        }
+
+        .window {
+            border: 1px solid var(--dusty-blue);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .window-bar {
+            background: var(--baby-blue);
+            padding: 9px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .window-content {
+            padding: 30px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 1.2px;
+            color: var(--slate-blue);
+        }
+
+        h1, h2 {
+            font-family: 'Bodoni Moda', Georgia, serif;
+            font-weight: 400;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 12px 0;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .intro {
+            max-width: 550px;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--baby-blue);
+            color: var(--brown);
+            padding: 9px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: var(--light-brown);
+            color: var(--brown);
+        }
+
+        section {
+            margin-top: 35px;
+            scroll-margin-top: 20px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .project {
+            border: 1px solid var(--dusty-blue);
+            border-radius: 5px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project:hover {
+            transform: translateY(-3px);
+            box-shadow: 3px 4px 0 var(--baby-blue);
+        }
+
+        .folder {
+            width: 27px;
+            height: 27px;
+            color: var(--dusty-blue);
+        }
+
+        .project:nth-child(even) .folder {
+            color: var(--caramel);
+        }
+
+        .project h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 8px 0;
+        }
+
+        .project p {
+            font-size: 13px;
+            margin: 6px 0;
+        }
+
+        .tech {
+            color: var(--slate-blue);
+            font-size: 12px !important;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill {
+            background: var(--baby-blue);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .skill:nth-child(even) {
+            background: var(--light-brown);
+        }
+
+        .contact {
+            display: flex;
+            gap: 22px;
+        }
+
+        .contact a {
+            color: var(--slate-blue);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            border-top: 1px solid var(--baby-blue);
+            margin-top: 35px;
+            padding: 22px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 18px;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .window-content {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navigation -->
+
+    <header>
+        <div class="logo">✳ evalyn.exe</div>
+
+        <nav>
+            <a href="#about">ABOUT</a>
+            <a href="#work">WORK</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+    </header>
+
+    <!-- Welcome -->
+
+    <div class="window" id="about">
+
+        <div class="window-bar">
+            <span>welcome.exe</span>
+            <span aria-hidden="true">─ □ ×</span>
+        </div>
+
+        <div class="window-content">
+
+            <div class="eyebrow">
+                ✦ WELCOME TO MY LITTLE CORNER OF THE INTERNET
+            </div>
+
+            <h1>Hi, I'm <em>Evalyn!</em> ✧</h1>
+
+            <p class="intro">
+                I'm a Computer Science student interested in software development
+                and cloud computing.
+            </p>
+
+            <a class="button" href="#work">
+                Explore my work ↗
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Selected Projects -->
+
+    <section id="work">
+
+        <h2>01 / Selected projects ✴</h2>
+
+        <div class="projects">
+
+            <!-- CourseTrack -->
+
+            <article class="project">
+
+                <svg class="folder" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.5">
+                    <path d="M3 5h7l2 3h9v12H3z"/>
+                </svg>
+
+                <h3>CourseTrack</h3>
+
+                <p>
+                    A collaborative academic management application
+                    featuring course management, assignment scheduling,
+                    grading and student progress tracking.
+                </p>
+
+                <p class="tech">
+                    C# · ASP.NET Core · EF Core
+                </p>
+
+            </article>
+
+            <!-- GameVault -->
+
+            <article class="project">
+
+                <svg class="folder" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.5">
+                    <path d="M3 5h7l2 3h9v12H3z"/>
+                </svg>
+
+                <h3>GameVault</h3>
+
+                <p>
+                    A full-stack video game management application
+                    featuring game and studio data, RESTful API
+                    endpoints and a web client.
+                </p>
+
+                <p class="tech">
+                    C# · ASP.NET Core · EF Core · REST API
+                </p>
+
+            </article>
+
+            <!-- Cloud Microblog -->
+
+            <article class="project">
+
+                <svg class="folder" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.5">
+                    <path d="M3 5h7l2 3h9v12H3z"/>
+                </svg>
+
+                <h3>Cloud Microblog</h3>
+
+                <p>
+                    A serverless, event-driven microblogging
+                    application supporting user profiles, posts,
+                    social interactions and asynchronous notifications.
+                </p>
+
+                <p class="tech">
+                    Lambda · DynamoDB · SNS · SQS
+                </p>
+
+            </article>
+
+            <!-- E-commerce Order System -->
+
+            <article class="project">
+
+                <svg class="folder" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.5">
+                    <path d="M3 5h7l2 3h9v12H3z"/>
+                </svg>
+
+                <h3>E-commerce Order System</h3>
+
+                <p>
+                    A serverless order management system supporting
+                    product and customer retrieval, order processing
+                    and data validation through RESTful APIs.
+                </p>
+
+                <p class="tech">
+                    AWS · Lambda · DynamoDB · API Gateway
+                </p>
+
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Technical Skills -->
+
+    <section id="skills">
+
+        <h2>02 / My toolkit</h2>
+
+        <div class="skills">
+
+            <span class="skill">Python</span>
+            <span class="skill">Java</span>
+            <span class="skill">C</span>
+            <span class="skill">C#</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">SQL</span>
+            <span class="skill">HTML &amp; CSS</span>
+            <span class="skill">AWS</span>
+            <span class="skill">Docker</span>
+            <span class="skill">Kubernetes</span>
+            <span class="skill">Git</span>
+            <span class="skill">Linux</span>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section id="contact">
+
+        <h2>03 / Let's connect</h2>
+
+        <div class="contact">
+
+            <a href="https://github.com/evalyn17"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/evalyn-n-70b66a2b1/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        ♡ Built by Evalyn · Est. 2026
+    </footer>
+
+</div>
+
+</body>
+</html>
+
